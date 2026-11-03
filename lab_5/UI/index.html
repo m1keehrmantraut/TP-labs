@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АИС «Автовокзал» — Прототип интерфейса (ЛР №5)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#main-screen" class="brand">
+        <span class="brand-badge">АВ</span>
+        <span class="brand-text">
+          <strong>Автовокзал Онлайн</strong>
+          <small>Поиск и покупка междугородних билетов</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#main-screen" class="nav-link active">Рейсы</a>
+        <a href="#refund-screen" class="nav-link">Возврат билета</a>
+        <a href="#admin-screen" class="nav-link">Панель оператора</a>
+        <a href="#auth-screen" class="nav-link nav-cta">Войти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Главный экран: поиск, фильтрация, сортировка, список рейсов -->
+    <section id="main-screen" class="screen-section" aria-labelledby="main-title">
+      <div class="section-head">
+        <div>
+          <h1 id="main-title">Расписание междугородних рейсов</h1>
+          <p class="subtitle">Прототип SPA-интерфейса: фильтрация, сортировка, пагинация и переход к оформлению заказа.</p>
+        </div>
+        <a href="#trip-form-screen" class="btn btn-primary">+ Добавить рейс</a>
+      </div>
+
+      <form class="filter-panel" aria-label="Фильтрация и сортировка рейсов">
+        <div class="filter-grid">
+          <label class="field">
+            <span>Отправление</span>
+            <input type="text" placeholder="Например, Минск" value="Минск">
+          </label>
+          <label class="field">
+            <span>Прибытие</span>
+            <input type="text" placeholder="Например, Гродно">
+          </label>
+          <label class="field">
+            <span>Дата поездки</span>
+            <input type="date" value="2026-11-10">
+          </label>
+          <label class="field">
+            <span>Макс. цена (BYN)</span>
+            <input type="number" min="0" placeholder="50">
+          </label>
+          <label class="field">
+            <span>Сортировка</span>
+            <select>
+              <option>По дате отправления</option>
+              <option>Сначала дешевле</option>
+              <option>По свободным местам</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary">Найти рейсы</button>
+          <button type="reset" class="btn btn-secondary">Сбросить фильтры</button>
+          <span class="wire-note">→ Переключает список карточек ниже</span>
+        </div>
+      </form>
+
+      <section class="cards-list" aria-label="Найденные рейсы">
+        <article class="trip-card">
+          <div class="trip-route">
+            <h2>Минск → Гродно</h2>
+            <span class="status-pill status-open">Доступно</span>
+          </div>
+          <p class="trip-desc">Комфортабельный автобус МАЗ-251, кондиционер, Wi-Fi, багажное отделение.</p>
+          <dl class="trip-meta">
+            <div><dt>Отправление</dt><dd>10.11.2026, 08:30</dd></div>
+            <div><dt>Свободно мест</dt><dd>14 из 45</dd></div>
+            <div><dt>Цена</dt><dd class="price">32.00 BYN</dd></div>
+            <div><dt>Оператор</dt><dd>Автопарк №2</dd></div>
+          </dl>
+          <div class="card-actions">
+            <a href="#booking-screen" class="btn btn-primary btn-sm">Купить билет</a>
+            <a href="#trip-form-screen" class="btn btn-secondary btn-sm">Редактировать</a>
+            <button type="button" class="btn btn-danger btn-sm">Удалить</button>
+          </div>
+        </article>
+
+        <article class="trip-card">
+          <div class="trip-route">
+            <h2>Минск → Брест</h2>
+            <span class="status-pill status-open">Доступно</span>
+          </div>
+          <p class="trip-desc">Экспресс-рейс без промежуточных остановок. Время в пути около 4 ч 15 мин.</p>
+          <dl class="trip-meta">
+            <div><dt>Отправление</dt><dd>10.11.2026, 11:00</dd></div>
+            <div><dt>Свободно мест</dt><dd>9 из 40</dd></div>
+            <div><dt>Цена</dt><dd class="price">38.50 BYN</dd></div>
+            <div><dt>Оператор</dt><dd>Брестоблавтотранс</dd></div>
+          </dl>
+          <div class="card-actions">
+            <a href="#booking-screen" class="btn btn-primary btn-sm">Купить билет</a>
+            <a href="#trip-form-screen" class="btn btn-secondary btn-sm">Редактировать</a>
+            <button type="button" class="btn btn-danger btn-sm">Удалить</button>
+          </div>
+        </article>
+
+        <article class="trip-card">
+          <div class="trip-route">
+            <h2>Минск → Витебск</h2>
+            <span class="status-pill status-few">Мало мест</span>
+          </div>
+          <p class="trip-desc">Ежедневный рейс с остановкой в Лепеле. Онлайн-продажа закрывается за 15 мин.</p>
+          <dl class="trip-meta">
+            <div><dt>Отправление</dt><dd>10.11.2026, 14:15</dd></div>
+            <div><dt>Свободно мест</dt><dd>3 из 42</dd></div>
+            <div><dt>Цена</dt><dd class="price">29.00 BYN</dd></div>
+            <div><dt>Оператор</dt><dd>Витебскоблавтотранс</dd></div>
+          </dl>
+          <div class="card-actions">
+            <a href="#booking-screen" class="btn btn-primary btn-sm">Купить билет</a>
+            <a href="#trip-form-screen" class="btn btn-secondary btn-sm">Редактировать</a>
+            <button type="button" class="btn btn-danger btn-sm">Удалить</button>
+          </div>
+        </article>
+      </section>
+
+      <div class="pagination-bar">
+        <button type="button" class="btn btn-secondary">Загрузить ещё рейсы (10)</button>
+        <span class="wire-note">→ Кнопка подгружает следующую страницу списка</span>
+      </div>
+    </section>
+
+    <!-- Форма авторизации -->
+    <section id="auth-screen" class="screen-section two-col" aria-labelledby="auth-title">
+      <div class="panel">
+        <h2 id="auth-title">Вход в систему</h2>
+        <p class="wire-note">Связь: кнопка «Войти» в шапке → форма авторизации</p>
+        <form class="stack-form">
+          <label class="field">
+            <span>Email (логин)</span>
+            <input type="email" placeholder="ivanov@bsu.by" required>
+          </label>
+          <label class="field">
+            <span>Пароль</span>
+            <input type="password" placeholder="••••••••" required>
+          </label>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+      </div>
+
+      <div class="panel" id="refund-screen">
+        <h2>Возврат билета</h2>
+        <p class="wire-note">Полный или частичный возврат не позже чем за 1 час до рейса</p>
+        <form class="stack-form">
+          <label class="field">
+            <span>Уникальный код заказа</span>
+            <input type="text" placeholder="Например, BS-94821" required>
+          </label>
+          <button type="submit" class="btn btn-secondary">Найти заказ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Форма покупки билета и форма добавления/редактирования рейса -->
+    <section id="booking-screen" class="screen-section two-col" aria-labelledby="booking-title">
+      <div class="panel">
+        <h2 id="booking-title">Оформление билета (до 3 мест)</h2>
+        <p class="wire-note">Связь: кнопка «Купить билет» → блокировка мест на 15 мин</p>
+        <form class="stack-form">
+          <label class="field">
+            <span>Количество билетов</span>
+            <select>
+              <option>1 билет</option>
+              <option>2 билета</option>
+              <option>3 билета</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Номера мест</span>
+            <input type="text" placeholder="Например, 12, 13">
+          </label>
+          <label class="field">
+            <span>Номер банковской карты</span>
+            <input type="text" placeholder="4255 •••• •••• 1234">
+          </label>
+          <button type="submit" class="btn btn-primary">Подтвердить и оплатить</button>
+        </form>
+      </div>
+
+      <div class="panel" id="trip-form-screen">
+        <h2>Добавление / редактирование рейса</h2>
+        <p class="wire-note">Доступно оператору онлайн-кассы (CRUD)</p>
+        <form class="stack-form">
+          <label class="field">
+            <span>Маршрут</span>
+            <input type="text" placeholder="Минск — Гомель" required>
+          </label>
+          <label class="field">
+            <span>Описание</span>
+            <textarea rows="2" maxlength="200" placeholder="Тип автобуса, удобства..."></textarea>
+          </label>
+          <label class="field">
+            <span>Цена (BYN) и число мест</span>
+            <input type="number" step="0.5" placeholder="35.00">
+          </label>
+          <div class="card-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <button type="button" class="btn btn-secondary">Отмена</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Панель оператора и экран ошибки -->
+    <section id="admin-screen" class="screen-section two-col" aria-labelledby="admin-title">
+      <div class="panel">
+        <h2 id="admin-title">Панель оператора</h2>
+        <p class="subtitle">Учёт онлайн-продаж и синхронизация со стационарными кассами вокзала.</p>
+        <ul class="stat-list">
+          <li><strong>Активных рейсов:</strong> 24</li>
+          <li><strong>Продано онлайн сегодня:</strong> 148 билетов</li>
+          <li><strong>Ожидают оплаты (резерв):</strong> 6 мест</li>
+        </ul>
+      </div>
+
+      <div class="panel error-panel" role="alert">
+        <h2>Состояние ошибки (прототип)</h2>
+        <p>Не удалось выполнить оплату: недостаточно средств или истекли 15 минут резервирования места.</p>
+        <div class="card-actions">
+          <a href="#booking-screen" class="btn btn-danger btn-sm">Повторить ввод</a>
+          <a href="#main-screen" class="btn btn-secondary btn-sm">К списку рейсов</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 АИС «Автовокзал: покупка билетов» — Лабораторная работа №5 (HTML + CSS)</p>
+      <p>Выполнил: Соломевич М. Я., 3 курс, 6 группа (МОУ) | БГУ, ФПМИ</p>
+    </div>
+  </footer>
+</body>
+</html>
