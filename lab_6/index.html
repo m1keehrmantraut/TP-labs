@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АИС «Автовокзал» — JS ES6 + DOM (ЛР №6)</title>
+  <link rel="stylesheet" href="../lab_5/UI/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">АВ</span>
+        <span class="brand-text">
+          <strong>Автовокзал Онлайн</strong>
+          <small>ЛР №6: ES6-класс TripList и рендеринг через DOM API</small>
+        </span>
+      </a>
+      <span id="user-badge" class="nav-link active"></span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="screen-section">
+      <div class="section-head">
+        <div>
+          <h1>Список рейсов (рендерится из JavaScript)</h1>
+          <p class="subtitle">В исходном HTML карточки отсутствуют. Управление доступно из консоли через объект <code>App</code> (например, <code>App.addObj(...)</code>, <code>App.editObj('1', ...)</code>, <code>App.removeObj('2')</code>).</p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-grid">
+          <label class="field">
+            <span>Перевозчик</span>
+            <select id="filter-author"></select>
+          </label>
+        </div>
+      </div>
+
+      <section id="trips-container" class="cards-list" aria-label="Рейсы"></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 АИС «Автовокзал» — Лабораторная работа №6 (JS + DOM)</p>
+      <p>Соломевич М. Я., 3 курс, 6 группа (МОУ) | БГУ, ФПМИ</p>
+    </div>
+  </footer>
+
+  <script src="model.js"></script>
+  <script src="view.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
