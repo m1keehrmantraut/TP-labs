@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АИС «Автовокзал» — Events + LocalStorage (ЛР №7)</title>
+  <link rel="stylesheet" href="../lab_5/UI/styles.css">
+  <style>
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.2);
+      z-index: 100;
+      max-width: 380px;
+    }
+    .toast-ok { background: #166534; color: #fff; }
+    .toast-error { background: #b91c1c; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#main-screen" class="brand">
+        <span class="brand-badge">АВ</span>
+        <span class="brand-text">
+          <strong>Автовокзал Онлайн</strong>
+          <small>ЛР №7: События, формы, делегирование и localStorage (MVC)</small>
+        </span>
+      </a>
+      <div class="main-nav" style="align-items:center;">
+        <span id="user-info" class="nav-link active"></span>
+        <button id="btn-logout" type="button" class="btn btn-secondary btn-sm" hidden>Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="main-screen" class="screen-section">
+      <h1>Расписание рейсов (localStorage)</h1>
+      <p class="subtitle">Все изменения, покупки и возвраты автоматически сохраняются в localStorage и не теряются при перезагрузке страницы.</p>
+
+      <form id="filter-form" class="filter-panel" style="margin-top:0.85rem;">
+        <div class="filter-grid">
+          <label class="field"><span>Отправление</span><input id="filter-from" type="text" placeholder="Минск"></label>
+          <label class="field"><span>Прибытие</span><input id="filter-to" type="text" placeholder="Гродно"></label>
+          <label class="field"><span>Перевозчик</span><select id="filter-author"></select></label>
+          <label class="field"><span>Макс. цена (BYN)</span><input id="filter-max-price" type="number" min="0" step="0.5"></label>
+          <label class="field">
+            <span>Сортировка</span>
+            <select id="filter-sort">
+              <option value="id">По умолчанию (ID)</option>
+              <option value="price">Сначала дешевле</option>
+              <option value="seats">Больше свободных мест</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary">Применить фильтр</button>
+          <button type="reset" class="btn btn-secondary">Сбросить</button>
+        </div>
+      </form>
+
+      <section id="trips-container" class="cards-list" aria-label="Список рейсов"></section>
+
+      <div class="pagination-bar">
+        <button id="btn-load-more" type="button" class="btn btn-secondary">Загрузить ещё</button>
+      </div>
+    </section>
+
+    <section class="screen-section two-col">
+      <div class="panel">
+        <h2>Вход в систему</h2>
+        <form id="auth-form" class="stack-form">
+          <label class="field"><span>Email (логин)</span><input id="auth-email" type="email" placeholder="student@bsu.by" required></label>
+          <label class="field"><span>Пароль</span><input id="auth-pass" type="password" placeholder="любой для демо" required></label>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Возврат билета</h2>
+        <form id="refund-form" class="stack-form">
+          <label class="field"><span>Уникальный код заказа</span><input id="refund-code" type="text" placeholder="BS-12345" required></label>
+          <button type="submit" class="btn btn-secondary">Оформить возврат</button>
+        </form>
+        <h3 style="margin:1rem 0 0.4rem;font-size:0.95rem;">Последние заказы</h3>
+        <ul id="orders-list" class="stat-list"></ul>
+      </div>
+    </section>
+
+    <section class="screen-section panel">
+      <h2>Добавление / редактирование рейса</h2>
+      <form id="trip-form" class="filter-grid">
+        <input type="hidden" id="trip-id">
+        <label class="field"><span>Откуда</span><input id="trip-from" type="text" required></label>
+        <label class="field"><span>Куда</span><input id="trip-to" type="text" required></label>
+        <label class="field"><span>Дата/время</span><input id="trip-date" type="datetime-local" required></label>
+        <label class="field"><span>Цена (BYN)</span><input id="trip-price" type="number" step="0.5" min="1" required></label>
+        <label class="field"><span>Свободно мест</span><input id="trip-seats" type="number" min="0" value="40" required></label>
+        <label class="field"><span>Перевозчик</span><input id="trip-author" type="text" value="Автопарк №2" required></label>
+        <label class="field" style="grid-column: 1 / -1;"><span>Описание</span><input id="trip-desc" type="text" maxlength="199" required></label>
+        <div class="card-actions" style="grid-column: 1 / -1;">
+          <button type="submit" class="btn btn-primary">Сохранить рейс</button>
+          <button type="reset" class="btn btn-secondary">Очистить</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 АИС «Автовокзал» — Лабораторная работа №7 (Events + LocalStorage)</p>
+      <p>Соломевич М. Я., 3 курс, 6 группа (МОУ) | БГУ, ФПМИ</p>
+    </div>
+  </footer>
+
+  <script src="model.js"></script>
+  <script src="view.js"></script>
+  <script src="controller.js"></script>
+</body>
+</html>
